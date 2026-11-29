@@ -680,3 +680,10 @@ details.box p{font-size:14.5px;color:var(--mute);margin:0;padding-bottom:16px}
 @media(max-width:620px){.esq-br{grid-template-columns:1fr}.esc-l li{grid-template-columns:1fr;gap:2px;margin-left:0}}
 
 #examenes{margin-bottom:12px}
+.pil-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pil{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.45}
+.pil-k{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.pil-d{font-size:15.5px;color:var(--ink)}
+.pil-r{color:var(--mute)}
+.pil-a{margin-top:auto;font-weight:600;text-decoration:none}
+@media(max-width:720px){.pil-g{grid-template-columns:1fr}}
