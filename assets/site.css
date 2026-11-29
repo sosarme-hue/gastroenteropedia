@@ -659,3 +659,5 @@ details.box p{font-size:14.5px;color:var(--mute);margin:0;padding-bottom:16px}
 .cmore{cursor:pointer}
 @media(max-width:1000px){.hub-grid.hub4{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.hub-grid.hub4{grid-template-columns:1fr}.organ .obtn{padding:12px 12px 2px;gap:10px}.organ .olink{padding:0 12px 12px 56px}}
+.source .sres{display:block;margin-top:6px;font-size:.92rem;line-height:1.5;color:var(--ink)}
+.source .slink{display:inline-block;margin-top:6px;font-weight:600}
