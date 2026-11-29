@@ -1,7 +1,7 @@
 <?php
 // Descarga en el servidor las imágenes de Wikimedia Commons de lista.json (solo upload.wikimedia.org)
 // a assets/img/<clave>.jpg (máx. 960 px). Cada visita hace una tanda; se puede repetir hasta que diga «Faltan: 0».
-header('Content-Type: text/plain; charset=utf-8');
+header('Content-Type: text/html; charset=utf-8');
 @set_time_limit(90);
 $L = json_decode(file_get_contents(__DIR__ . '/lista.json'), true) ?: [];
 $dir = realpath(__DIR__ . '/../assets/img');
@@ -28,4 +28,7 @@ foreach ($L as $k => $url) {
     usleep(800000);
 }
 $faltan = 0; foreach ($L as $k => $u) if (!is_file("$dir/$k.jpg")) $faltan++;
-echo "Hechas ahora: $hechas\nFaltan: $faltan\n" . ($fallos ? "Fallos: " . implode(', ', $fallos) . "\n" : "");
+echo "<p style='font:18px sans-serif'>Hechas ahora: $hechas<br><b>Faltan: $faltan</b></p>";
+if ($fallos) echo "<p style='font:13px sans-serif;color:#777'>Se reintentan solas: " . htmlspecialchars(implode(', ', $fallos)) . "</p>";
+if ($faltan > 0) echo "<meta http-equiv='refresh' content='2'><p style='font:15px sans-serif'>Sigue sola: no cierres la página.</p>";
+else echo "<p style='font:18px sans-serif'><b>Terminado.</b> Ya puedes cerrar esta página.</p>";
